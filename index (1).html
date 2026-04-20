@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FitForge — Your Personal Fitness OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+
+<!-- LOADING -->
+<div id="loading-overlay">
+  <div class="loading-logo">Fit<span>Forge</span></div>
+  <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+  <div class="loading-text" id="loading-text">Calculating your macros...</div>
+</div>
+
+<!-- SCREEN: LANDING -->
+<div class="screen active" id="landing">
+  <div class="grid-bg"></div>
+  <div class="landing-inner">
+    <div class="brand-tag">AI-Powered Fitness OS</div>
+    <div class="landing-title">FIT<br><span>FORGE</span></div>
+    <p class="landing-sub">Input your stats and goals. Get a custom diet plan, weekly workout routine, and an AI coach — all in one place.</p>
+    <button class="btn-primary" onclick="goTo('landing','onboarding')">
+      Start Building Your Plan
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </button>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-num">100%</div><div class="stat-lbl">Personalised</div></div>
+      <div class="stat-item"><div class="stat-num">AI</div><div class="stat-lbl">Powered Coach</div></div>
+      <div class="stat-item"><div class="stat-num">3min</div><div class="stat-lbl">Setup Time</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: ONBOARDING -->
+<div class="screen" id="onboarding">
+  <div class="ob-header">
+    <div class="ob-logo">Fit<span>Forge</span></div>
+    <div class="ob-progress">
+      <div class="ob-dot done" id="dot0"></div>
+      <div class="ob-dot" id="dot1"></div>
+      <div class="ob-dot" id="dot2"></div>
+      <div class="ob-dot" id="dot3"></div>
+    </div>
+  </div>
+  <div class="ob-body">
+    <!-- STEP 1 -->
+    <div class="ob-step active" id="step0">
+      <div class="step-num">Step 01 / 04</div>
+      <div class="step-title">Your basics</div>
+      <p class="step-sub">We'll use this to calculate your exact calorie and macro targets.</p>
+      <div class="inline-row">
+        <div class="form-group">
+          <label>Your name</label>
+          <input type="text" id="name" placeholder="e.g. Rajan"/>
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select id="gender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+      </div>
+      <div class="inline-row">
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" id="age" placeholder="25" min="14" max="80"/>
+        </div>
+        <div class="form-group">
+          <label>Height (cm)</label>
+          <input type="number" id="height" placeholder="185" min="140" max="220"/>
+        </div>
+      </div>
+      <div class="inline-row">
+        <div class="form-group">
+          <label>Weight (kg)</label>
+          <input type="number" id="weight" placeholder="75" min="40" max="200"/>
+        </div>
+        <div class="form-group">
+          <label>Body fat %</label>
+          <input type="number" id="bf" placeholder="15" min="5" max="50"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="ob-step" id="step1">
+      <div class="step-num">Step 02 / 04</div>
+      <div class="step-title">Your goal</div>
+      <p class="step-sub">What are you training for? This shapes everything.</p>
+      <div class="choices-grid">
+        <div class="choice-btn" onclick="selectChoice('goal','bulk',this)">
+          <span class="ch-icon">💪</span>
+          <span class="ch-title">Bulk up</span>
+          <span class="ch-sub">Build serious muscle mass</span>
+        </div>
+        <div class="choice-btn" onclick="selectChoice('goal','cut',this)">
+          <span class="ch-icon">🔥</span>
+          <span class="ch-title">Cut fat</span>
+          <span class="ch-sub">Lean out, stay strong</span>
+        </div>
+        <div class="choice-btn" onclick="selectChoice('goal','recomp',this)">
+          <span class="ch-icon">⚖️</span>
+          <span class="ch-title">Recomposition</span>
+          <span class="ch-sub">Build muscle, lose fat</span>
+        </div>
+        <div class="choice-btn" onclick="selectChoice('goal','maintain',this)">
+          <span class="ch-icon">🎯</span>
+          <span class="ch-title">Maintain & perform</span>
+          <span class="ch-sub">Stay fit, peak performance</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="ob-step" id="step2">
+      <div class="step-num">Step 03 / 04</div>
+      <div class="step-title">Training setup</div>
+      <p class="step-sub">Tell us about your experience and access to equipment.</p>
+      <div class="form-group">
+        <label>Training days per week</label>
+        <select id="traindays">
+          <option value="3">3 days</option>
+          <option value="4" selected>4 days</option>
+          <option value="5">5 days</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Experience level</label>
+        <div class="choices-grid">
+          <div class="choice-btn" onclick="selectChoice('level','beginner',this)">
+            <span class="ch-title">Beginner</span>
+            <span class="ch-sub">Under 1 year</span>
+          </div>
+          <div class="choice-btn" onclick="selectChoice('level','intermediate',this)">
+            <span class="ch-title">Intermediate</span>
+            <span class="ch-sub">1–3 years</span>
+          </div>
+          <div class="choice-btn" onclick="selectChoice('level','advanced',this)">
+            <span class="ch-title">Advanced</span>
+            <span class="ch-sub">3+ years</span>
+          </div>
+          <div class="choice-btn" onclick="selectChoice('level','gym',this)">
+            <span class="ch-title">Full gym</span>
+            <span class="ch-sub">All equipment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="ob-step" id="step3">
+      <div class="step-num">Step 04 / 04</div>
+      <div class="step-title">Diet preferences</div>
+      <p class="step-sub">We'll build your meals around what works for you.</p>
+      <div class="form-group">
+        <label>Diet style</label>
+        <div class="choices-grid">
+          <div class="choice-btn" onclick="selectChoice('diet','chicken',this)">
+            <span class="ch-icon">🍗</span>
+            <span class="ch-title">Chicken only</span>
+            <span class="ch-sub">No red meat or fish</span>
+          </div>
+          <div class="choice-btn" onclick="selectChoice('diet','all',this)">
+            <span class="ch-icon">🥩</span>
+            <span class="ch-title">All proteins</span>
+            <span class="ch-sub">Chicken, eggs, fish</span>
+          </div>
+          <div class="choice-btn" onclick="selectChoice('diet','veg',this)">
+            <span class="ch-icon">🥦</span>
+            <span class="ch-title">Vegetarian</span>
+            <span class="ch-sub">No meat at all</span>
+          </div>
+          <div class="choice-btn" onclick="selectChoice('diet','vegan',this)">
+            <span class="ch-icon">🌱</span>
+            <span class="ch-title">Vegan</span>
+            <span class="ch-sub">Plant-based only</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:1rem">
+        <label>Any allergies? (optional)</label>
+        <input type="text" id="allergies" placeholder="e.g. chickpeas, nuts, dairy"/>
+      </div>
+      <div class="form-group">
+        <label>Target weight (kg) — optional</label>
+        <input type="number" id="targetweight" placeholder="e.g. 90"/>
+      </div>
+    </div>
+  </div>
+  <div class="ob-footer">
+    <button class="btn-ghost" id="btn-back" onclick="obBack()" style="visibility:hidden">Back</button>
+    <button class="btn-next" id="btn-next" onclick="obNext()">Next →</button>
+  </div>
+</div>
+
+<!-- SCREEN: DASHBOARD -->
+<div class="screen" id="dashboard">
+  <div class="sidebar">
+    <div class="sb-logo">Fit<span>Forge</span></div>
+    <nav class="sb-nav">
+      <div class="sb-item active" onclick="showPanel('overview',this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+        Overview
+      </div>
+      <div class="sb-item" onclick="showPanel('diet',this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M4 6c0-2.2 1.8-4 4-4s4 1.8 4 4"/><path d="M2 10h12"/></svg>
+        Diet Plan
+      </div>
+      <div class="sb-item" onclick="showPanel('workout',this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h2m10 0h2M3 8l2-3m6 3l-2-3M5 5h6M5 11h6M3 8l2 3m6-3l-2 3"/></svg>
+        Workout Plan
+      </div>
+      <div class="sb-item" onclick="showPanel('chat',this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 10a2 2 0 01-2 2H5l-3 3V4a2 2 0 012-2h8a2 2 0 012 2v6z"/></svg>
+        AI Coach
+      </div>
+    </nav>
+    <div class="sb-user">
+      <div class="sb-user-name" id="sb-name">—</div>
+      <div class="sb-user-goal" id="sb-goal">—</div>
+    </div>
+  </div>
+
+  <div class="dash-main">
+    <!-- OVERVIEW -->
+    <div class="dash-panel active" id="panel-overview">
+      <div class="panel-header">
+        <div class="panel-title" id="ov-greeting">Welcome back</div>
+        <div class="panel-sub" id="ov-sub">Here's your personalised plan</div>
+      </div>
+      <div class="macro-grid">
+        <div class="macro-card accent"><div class="macro-label">Daily calories</div><div class="macro-val" id="ov-kcal">—</div><div class="macro-unit">kcal/day</div></div>
+        <div class="macro-card"><div class="macro-label">Protein</div><div class="macro-val" id="ov-prot">—</div><div class="macro-unit">grams/day</div></div>
+        <div class="macro-card"><div class="macro-label">Carbs</div><div class="macro-val" id="ov-carbs">—</div><div class="macro-unit">grams/day</div></div>
+        <div class="macro-card"><div class="macro-label">Fats</div><div class="macro-val" id="ov-fats">—</div><div class="macro-unit">grams/day</div></div>
+      </div>
+      <div class="week-schedule">
+        <div class="ws-title">Weekly schedule</div>
+        <div class="ws-days" id="ws-days"></div>
+      </div>
+      <div style="margin-bottom:1rem;font-size:12px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">Daily meal overview</div>
+      <div class="meal-timeline" id="meal-timeline"></div>
+    </div>
+
+    <!-- DIET -->
+    <div class="dash-panel" id="panel-diet">
+      <div class="panel-header">
+        <div class="panel-title">Diet Plan</div>
+        <div class="panel-sub">Your personalised weekly meal plan</div>
+      </div>
+      <div id="diet-content"></div>
+    </div>
+
+    <!-- WORKOUT -->
+    <div class="dash-panel" id="panel-workout">
+      <div class="panel-header">
+        <div class="panel-title">Workout Plan</div>
+        <div class="panel-sub" id="workout-sub">4-day training split</div>
+      </div>
+      <div class="workout-day-tabs" id="workout-tabs"></div>
+      <div id="workout-content"></div>
+    </div>
+
+    <!-- CHAT -->
+    <div class="dash-panel" id="panel-chat">
+      <div class="panel-header">
+        <div class="panel-title">AI Coach</div>
+        <div class="panel-sub">Ask anything about your plan, nutrition, or training</div>
+      </div>
+      <div class="chat-wrap">
+        <div class="quick-chips" id="quick-chips"></div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-row">
+          <textarea class="chat-input" id="chat-input" rows="1" placeholder="Ask your AI coach..."></textarea>
+          <button class="chat-send" id="chat-send" onclick="sendMessage()">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2L2 7l5 3 3 5 4-13z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
