@@ -125,10 +125,15 @@ ANTHROPIC_API_KEY=sk-ant-...
 ---
 
 ## Screenshots
+welcome page
+<img width="1440" height="806" alt="Screenshot 2026-04-21 at 10 05 23 AM" src="https://github.com/user-attachments/assets/941a0bcf-bcee-4d52-a9ad-0a8482eda97a" />
 
-> Onboarding → Dashboard → AI Coach
+user prefrences
+<img width="1440" height="806" alt="Screenshot 2026-04-21 at 10 06 35 AM" src="https://github.com/user-attachments/assets/2704ac46-f766-4f99-bd93-acd14a3b202f" />
 
-_(Add screenshots here after first deploy)_
+overview
+<img width="1440" height="806" alt="Screenshot 2026-04-21 at 10 07 08 AM" src="https://github.com/user-attachments/assets/93aafc62-828d-4b49-a39d-a8460b88407d" />
+
 
 ---
 
